@@ -53,8 +53,8 @@ const APP_CONFIGS = {
     icon: TicketPercent,
     defaultTitle: 'Coupon Offers',
     description: 'Discover exclusive coupons and save more on your purchases.',
-    cta: 'Explore Offers',
-    badge: 'Offers',
+    cta: 'Explore Coupon',
+    badge: 'Coupons',
     accent: {
       cardHover:
         'hover:border-emerald-300/90 hover:shadow-xl hover:shadow-emerald-500/10 focus-visible:ring-emerald-500',
