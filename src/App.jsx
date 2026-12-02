@@ -28,6 +28,7 @@ import Faq from './components/support/Faq';
 import AdminLogin from './components/admin/signin/AdminLogin';
 import AdminSignup from './components/admin/signin/AdminSignup';
 import AdminRoute from './components/admin/dashboard/AdminRoute';
+import JoinPage from './components/join/JoinPage';
 
 function App() {
   return (
@@ -40,6 +41,7 @@ function App() {
               <Route path="/subscription" element={<Subscription />} />
               <Route path="/login-admin" element={<AdminLogin />} />
               <Route path="/signup-admin" element={<AdminSignup />} />
+              <Route path="/join/:tenantId" element={<JoinPage />} />
               {/* <Route path="/admin" element={<AdminLookUp />} /> */}
               {/* <Route path="/admin/add-application" element={<AddApplication />} /> */}
               {/* <Route path="/admin/plan-type" element={<PlanType />} /> */}
