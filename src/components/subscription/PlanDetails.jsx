@@ -358,7 +358,7 @@ const PlanDetails = () => {
     <div className="min-h-screen bg-white font-sans text-slate-900">
       <Header />
 
-      <main className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100-80px)]">
+      <main className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100-80px)] pt-20">
         
         {/* Left Side: Summary (The "Clean" Side) */}
         <div className="lg:col-span-5 bg-slate-50/50 p-8 lg:p-16 border-r border-slate-100">

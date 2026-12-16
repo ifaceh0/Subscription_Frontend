@@ -236,7 +236,7 @@ const PricingTable = () => {
 
   return (
     <div className="max-w-8xl mx-auto px-4 py-12 font-sans text-slate-800">
-      <h2 className="text-3xl font-bold text-center text-[#0a1b3d] mb-12">
+      <h2 className="text-2xl font-bold text-center text-[#0a1b3d] mb-12">
         {t("pricingTable.title")}
       </h2>
 

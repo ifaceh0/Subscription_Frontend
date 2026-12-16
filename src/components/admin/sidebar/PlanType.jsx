@@ -1,40 +1,19 @@
 // import React, { useState, useEffect, useCallback } from 'react';
 // import { motion } from 'framer-motion';
-
-// const Plus = (props) => (
-//   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-//     <path d="M5 12h14" /><path d="M12 5v14" />
-//   </svg>
-// );
-
-// const X = (props) => (
-//   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-//     <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-//   </svg>
-// );
-
-// const Edit = (props) => (
-//   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-//     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-//     <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-//   </svg>
-// );
-
-// const Loader2 = (props) => (
-//   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="animate-spin">
-//     <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-//   </svg>
-// );
+// import {
+//   Loader, X, Edit, Plus, Home
+// } from 'lucide-react';
+// import { useNavigate } from "react-router-dom";
+// import { apiFetch } from '../dashboard/api';
 
 // const ToastNotification = ({ message, type, isVisible }) => {
 //   if (!isVisible) return null;
-//   const bg = type === 'success' ? 'bg-emerald-600' : 'bg-red-600';
+//   const bg = type === 'success' ? 'bg-emerald-600' : 'bg-rose-600';
 //   return (
 //     <motion.div
 //       initial={{ opacity: 0, y: 20 }}
 //       animate={{ opacity: 1, y: 0 }}
-//       exit={{ opacity: 0, y: 20 }}
-//       className={`fixed bottom-6 right-6 px-6 py-3 rounded shadow-2xl text-white font-semibold z-50 ${bg} backdrop-blur-sm`}
+//       className={`fixed bottom-6 right-6 px-6 py-3.5 rounded-lg shadow-xl text-white font-medium z-50 ${bg}`}
 //     >
 //       {message}
 //     </motion.div>
@@ -48,39 +27,40 @@
 //     <motion.div
 //       initial={{ opacity: 0 }}
 //       animate={{ opacity: 1 }}
-//       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+//       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
 //       onClick={onClose}
 //     >
 //       <motion.div
-//         initial={{ scale: 0.95, opacity: 0 }}
+//         initial={{ scale: 0.96, opacity: 0 }}
 //         animate={{ scale: 1, opacity: 1 }}
-//         className="bg-white rounded shadow-2xl w-full max-w-lg overflow-hidden"
+//         className="bg-white rounded-xl shadow-2xl w-full max-w-md border border-slate-200 overflow-hidden"
 //         onClick={(e) => e.stopPropagation()}
 //       >
-//         <div className="flex items-center justify-between p-6 border-b border-gray-100">
-//           <h3 className="text-2xl font-bold text-gray-900">{title}</h3>
-//           <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded transition">
-//             <X className="w-5 h-5 text-gray-500" />
+//         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+//           <h3 className="text-xl font-semibold text-slate-900">{title}</h3>
+//           <button onClick={onClose} className="p-1.5 hover:bg-slate-100 rounded-full transition">
+//             <X className="w-5 h-5 text-slate-500" />
 //           </button>
 //         </div>
 
 //         <div className="p-6 space-y-6">{children}</div>
 
 //         {onSubmit && (
-//           <div className="flex justify-end gap-3 p-6 border-t border-gray-100 bg-gray-50 rounded-b">
+//           <div className="flex justify-end gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50">
 //             <button
 //               onClick={onClose}
 //               disabled={isSubmitting}
-//               className="px-6 py-2 text-gray-700 font-medium hover:bg-gray-200 rounded transition"
+//               className="px-5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition disabled:opacity-50"
 //             >
 //               Cancel
 //             </button>
 //             <button
 //               onClick={onSubmit}
 //               disabled={isSubmitting}
-//               className="px-7 py-2 bg-violet-600 text-white font-bold rounded hover:bg-violet-700 disabled:opacity-70 flex items-center gap-3 shadow-lg transition"
+//               className={`px-6 py-2 text-sm font-medium text-white rounded-lg transition flex items-center gap-2 shadow-sm
+//                           ${isSubmitting ? 'bg-slate-400 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-900'}`}
 //             >
-//               {isSubmitting && <Loader2 className="w-5 h-5" />}
+//               {isSubmitting && <Loader className="w-4 h-4" />}
 //               {submitButtonText}
 //             </button>
 //           </div>
@@ -100,10 +80,11 @@
 //   const [toastMessage, setToastMessage] = useState('');
 //   const [toastType, setToastType] = useState('success');
 //   const [isToastVisible, setIsToastVisible] = useState(false);
+//   const navigate = useNavigate();
 
 //   const intervals = ['Monthly', 'Quarterly', 'Yearly'];
 
-//   const showToast = useCallback((message, type = 'success', duration = 3000) => {
+//   const showToast = useCallback((message, type = 'success', duration = 3200) => {
 //     setIsToastVisible(false);
 //     setTimeout(() => {
 //       setToastMessage(message);
@@ -117,15 +98,22 @@
 //   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 //   useEffect(() => {
+//       const token = localStorage.getItem("token");
+//       if (!token) {
+//         navigate("/login");
+//       }
+//   }, []);
+
+//   useEffect(() => {
 //     const fetchPlanTypes = async () => {
+//       setIsLoading(true);
 //       try {
-//         setIsLoading(true);
-//         const res = await fetch(`${API_BASE_URL}/api/admin/plan-types`);
-//         if (!res.ok) throw new Error('Failed to load plan types');
+//         const res = await apiFetch(`${API_BASE_URL}/api/admin/plan-types`);
+//         if (!res.ok) throw new Error('Failed to load');
 //         const data = await res.json();
-//         setPlanTypes(data);
+//         setPlanTypes(data || []);
 //       } catch (err) {
-//         showToast(err.message, 'error');
+//         showToast('Could not load plan types', 'error');
 //       } finally {
 //         setIsLoading(false);
 //       }
@@ -147,7 +135,9 @@
 
 //   const closeModal = () => {
 //     setIsEditModalOpen(false);
-//     setForm({ id: null, planName: '', description: '', interval: 'Monthly', monthCount: 1 });
+//     setTimeout(() => {
+//       setForm({ id: null, planName: '', description: '', interval: 'Monthly', monthCount: 1 });
+//     }, 300);
 //   };
 
 //   const handleIntervalChange = (e) => {
@@ -163,7 +153,7 @@
 
 //   const handleSubmit = async () => {
 //     if (!form.planName.trim() || !form.description.trim()) {
-//       showToast('Plan Name and Description are required.', 'error');
+//       showToast('Plan name and description are required', 'error');
 //       return;
 //     }
 
@@ -173,7 +163,7 @@
 //         planName: form.planName.trim(),
 //         description: form.description.trim(),
 //         interval: form.interval,
-//         monthCount: parseInt(form.monthCount),
+//         monthCount: Number(form.monthCount),
 //       };
 
 //       const url = isCreatingNew
@@ -181,29 +171,30 @@
 //         : `${API_BASE_URL}/api/admin/updatePlanType/${form.id}`;
 //       const method = isCreatingNew ? 'POST' : 'PUT';
 
-//       const res = await fetch(url, {
+//       const res = await apiFetch(url, {
 //         method,
 //         headers: { 'Content-Type': 'application/json' },
 //         body: JSON.stringify(payload),
 //       });
 
-//       const result = await res.json();
-//       if (!res.ok) throw new Error(result.message || 'Operation failed');
+//       if (!res.ok) {
+//         const err = await res.json().catch(() => ({}));
+//         throw new Error(err.message || 'Failed');
+//       }
 
-//       const savedPlan = result.data;
+//       const saved = await res.json();
+//       const plan = saved.data || saved;
+
 //       setPlanTypes(prev =>
 //         isCreatingNew
-//           ? [...prev, savedPlan]
-//           : prev.map(p => (p.id === savedPlan.id ? savedPlan : p))
+//           ? [...prev, plan]
+//           : prev.map(p => p.id === plan.id ? plan : p)
 //       );
 
-//       showToast(
-//         `Plan "${savedPlan.planName}" ${isCreatingNew ? 'created' : 'updated'} successfully!`,
-//         'success'
-//       );
+//       showToast(`Plan "${plan.planName}" ${isCreatingNew ? 'created' : 'updated'}`, 'success');
 //       closeModal();
 //     } catch (err) {
-//       showToast(err.message, 'error');
+//       showToast(err.message || 'Operation failed', 'error');
 //     } finally {
 //       setIsSubmitting(false);
 //     }
@@ -211,78 +202,97 @@
 
 //   return (
 //     <>
-//       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-violet-50">
-//         <div className="max-w-7xl mx-auto px-6 py-12">
+//       <div className="min-h-screen bg-slate-50/70 pb-12">
+//         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
 //           {/* Header */}
-//           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
-//             <h1 className="text-4xl font-bold text-gray-900">Plan Type Manager</h1>
-//             <p className="text-lg text-gray-600 mt-2">Define subscription tiers and billing intervals</p>
-//           </motion.div>
+//           <div className="mb-10 flex items-start justify-between">
+                      
+//                       {/* Left Side */}
+//                       <div>
+//                         <h1 className="text-3xl font-semibold text-slate-900">
+//                           Plan Types
+//                         </h1>
+//                         <p className="mt-2 text-slate-600">
+//                           Manage subscription billing cycles and intervals
+//                         </p>
+//                       </div>
+          
+//                       {/* Right Side - Home Button */}
+//                       <button
+//                         onClick={() => navigate("/admin")}
+//                         className="p-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition"
+//                       >
+//                         <Home size={20} />
+//                       </button>
+//                     </div>
 
-//           {/* Main Card */}
-//           <motion.div
-//             initial={{ opacity: 0, y: 30 }}
-//             animate={{ opacity: 1, y: 0 }}
-//             className="bg-white rounded shadow-2xl border border-gray-200 overflow-hidden"
-//           >
-//             {/* Violet Header */}
-//             <div className="bg-gradient-to-r from-violet-600 to-purple-700 px-8 py-3 text-white">
-//               <div className="flex justify-between items-center">
-//                 <div>
-//                   <h2 className="text-2xl font-bold">Subscription Plans ({planTypes.length})</h2>
-//                   <p className="text-violet-100 mt-1">Monthly, Quarterly, Yearly — all managed here</p>
-//                 </div>
+//           {/* Main content */}
+//           <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+//             {/* Header bar */}
+//             <div className="px-6 py-5 border-b border-slate-200 bg-slate-50/60">
+//               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+//                 <h2 className="text-xl font-semibold text-slate-900">
+//                   Available Plans <span className="text-slate-500 font-normal">({planTypes.length})</span>
+//                 </h2>
 //                 <button
 //                   onClick={openCreateModal}
-//                   className="px-6 py-2 bg-white text-violet-700 font-bold rounded shadow-lg hover:shadow-xl hover:bg-gray-50 transition flex items-center gap-3"
+//                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-900 transition shadow-sm"
 //                 >
-//                   <Plus className="w-5 h-5" /> Add Plan Type
+//                   <Plus className="w-4 h-4" />
+//                   Add Plan Type
 //                 </button>
 //               </div>
 //             </div>
 
-//             {/* Content */}
-//             <div className="p-8">
+//             {/* Body */}
+//             <div className="p-6 lg:p-8">
 //               {isLoading ? (
-//                 <div className="text-center py-20">
-//                   {/* <Loader2 className="w-12 h-12 text-violet-600 mx-auto mb-4" /> */}
-//                   <p className="text-gray-600 text-lg">Loading plan types...</p>
+//                 <div className="text-center py-20 text-slate-500">
+//                   <Loader className="w-10 h-10 animate-spin mx-auto mb-3" />
+//                   <p>Loading plan types…</p>
 //                 </div>
 //               ) : planTypes.length === 0 ? (
-//                 <div className="text-center py-20">
-//                   <div className="bg-gray-100 border-2 border-dashed rounded w-24 h-24 mx-auto mb-6" />
-//                   <p className="text-xl text-gray-500">No plan types yet</p>
-//                   <button onClick={openCreateModal} className="mt-4 text-violet-600 font-semibold hover:underline">
-//                     Create your first plan
+//                 <div className="text-center py-20 text-slate-500">
+//                   <div className="mx-auto w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-6">
+//                     <Plus className="w-8 h-8 text-slate-400" />
+//                   </div>
+//                   <p className="text-lg font-medium text-slate-700 mb-2">No plan types defined yet</p>
+//                   <button
+//                     onClick={openCreateModal}
+//                     className="text-slate-700 hover:text-slate-900 font-medium"
+//                   >
+//                     Create your first plan type →
 //                   </button>
 //                 </div>
 //               ) : (
-//                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+//                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 //                   {planTypes.map((plan) => (
 //                     <motion.div
 //                       key={plan.id}
-//                       initial={{ opacity: 0, scale: 0.95 }}
-//                       animate={{ opacity: 1, scale: 1 }}
-//                       className="group bg-gradient-to-br from-violet-50 to-purple-50 rounded p-6 border border-violet-200 hover:border-violet-400 hover:shadow-xl transition-all duration-300"
+//                       initial={{ opacity: 0, y: 8 }}
+//                       animate={{ opacity: 1, y: 0 }}
+//                       className="bg-white border border-slate-200 rounded-lg p-6 hover:border-slate-300 hover:shadow transition-all group"
 //                     >
 //                       <div className="flex justify-between items-start mb-4">
-//                         <h3 className="text-xl font-bold text-gray-900">{plan.planName}</h3>
+//                         <h3 className="text-lg font-semibold text-slate-900">{plan.planName}</h3>
 //                         <button
 //                           onClick={() => openEditModal(plan)}
-//                           className="opacity-0 group-hover:opacity-100 p-2 bg-white rounded shadow hover:shadow-md transition"
+//                           className="opacity-60 hover:opacity-100 transition p-1.5 -m-1.5 rounded hover:bg-slate-100"
 //                         >
-//                           <Edit className="w-5 h-5 text-gray-600" />
+//                           <Edit className="w-4 h-4 text-slate-600" />
 //                         </button>
 //                       </div>
 
-//                       <p className="text-gray-700 text-sm leading-relaxed mb-5">{plan.description}</p>
+//                       <p className="text-sm text-slate-600 mb-6 line-clamp-3">
+//                         {plan.description || 'No description'}
+//                       </p>
 
-//                       <div className="flex items-center justify-between">
-//                         <span className="inline-flex items-center px-4 py-2 rounded-full text-xs font-bold bg-violet-600 text-white">
+//                       <div className="flex items-center justify-between text-sm">
+//                         <span className="inline-flex px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
 //                           {plan.interval}
 //                         </span>
-//                         <span className="text-2xl font-bold text-violet-700">
+//                         <span className="font-semibold text-slate-800 tabular-nums">
 //                           {plan.monthCount} {plan.monthCount === 1 ? 'month' : 'months'}
 //                         </span>
 //                       </div>
@@ -291,7 +301,7 @@
 //                 </div>
 //               )}
 //             </div>
-//           </motion.div>
+//           </div>
 //         </div>
 //       </div>
 
@@ -299,46 +309,52 @@
 //       <Modal
 //         isOpen={isEditModalOpen}
 //         onClose={closeModal}
-//         title={isCreatingNew ? 'Create New Plan Type' : 'Edit Plan Type'}
+//         title={isCreatingNew ? 'New Plan Type' : 'Edit Plan Type'}
 //         onSubmit={handleSubmit}
-//         submitButtonText={isSubmitting ? 'Saving...' : (isCreatingNew ? 'Create Plan' : 'Save Changes')}
+//         submitButtonText={isSubmitting ? 'Saving…' : (isCreatingNew ? 'Create' : 'Update')}
 //         isSubmitting={isSubmitting}
 //       >
 //         <div className="space-y-6">
 //           <div>
-//             <label className="block text-sm font-bold text-gray-700 mb-2">Plan Name</label>
+//             <label className="block text-sm font-medium text-slate-700 mb-2">
+//               Plan Name
+//             </label>
 //             <input
 //               type="text"
 //               name="planName"
 //               value={form.planName}
 //               onChange={handleChange}
-//               placeholder="e.g., Pro, Enterprise"
-//               className="w-full px-5 py-2 border border-gray-300 rounded focus:ring-4 focus:ring-violet-200 focus:border-violet-500 outline-none transition"
+//               placeholder="e.g. Professional, Team"
+//               className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none transition"
 //               required
 //             />
 //           </div>
 
 //           <div>
-//             <label className="block text-sm font-bold text-gray-700 mb-2">Description</label>
+//             <label className="block text-sm font-medium text-slate-700 mb-2">
+//               Description
+//             </label>
 //             <textarea
 //               name="description"
-//               rows="3"
+//               rows={3}
 //               value={form.description}
 //               onChange={handleChange}
-//               placeholder="What does this plan include?"
-//               className="w-full px-5 py-2 border border-gray-300 rounded focus:ring-4 focus:ring-violet-200 focus:border-violet-500 outline-none resize-none transition"
+//               placeholder="Brief explanation of what this plan includes…"
+//               className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none transition resize-none"
 //               required
 //             />
 //           </div>
 
 //           <div className="grid grid-cols-2 gap-5">
 //             <div>
-//               <label className="block text-sm font-bold text-gray-700 mb-2">Billing Interval</label>
+//               <label className="block text-sm font-medium text-slate-700 mb-2">
+//                 Billing Interval
+//               </label>
 //               <select
 //                 name="interval"
 //                 value={form.interval}
 //                 onChange={handleIntervalChange}
-//                 className="w-full px-5 py-2 border border-gray-300 rounded focus:ring-4 focus:ring-violet-200 focus:border-violet-500 outline-none transition bg-white"
+//                 className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 bg-white outline-none transition"
 //               >
 //                 {intervals.map(i => (
 //                   <option key={i} value={i}>{i}</option>
@@ -347,22 +363,22 @@
 //             </div>
 
 //             <div>
-//               <label className="block text-sm font-bold text-gray-700 mb-2">Duration (Months)</label>
-//               <input
-//                 type="number"
-//                 name="monthCount"
-//                 value={form.monthCount}
-//                 onChange={handleChange}
-//                 min="1"
-//                 className="w-full px-5 py-2 border border-gray-300 rounded bg-gray-50 text-gray-700 font-mono text-lg text-center"
-//                 disabled
-//               />
+//               <label className="block text-sm font-medium text-slate-700 mb-2">
+//                 Duration (months)
+//               </label>
+//               <div className="w-full px-4 py-2.5 border border-slate-200 rounded-lg bg-slate-50 text-slate-700 font-medium text-center">
+//                 {form.monthCount}
+//               </div>
 //             </div>
 //           </div>
 //         </div>
 //       </Modal>
 
-//       <ToastNotification message={toastMessage} type={toastType} isVisible={isToastVisible} />
+//       <ToastNotification
+//         message={toastMessage}
+//         type={toastType}
+//         isVisible={isToastVisible}
+//       />
 //     </>
 //   );
 // };
@@ -377,22 +393,25 @@
 
 
 
+
+
+
 import React, { useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
-import {
-  Loader, X, Edit, Plus, Home
-} from 'lucide-react';
-import { useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from 'framer-motion';
+import { Loader2, X, Edit, Plus, Layers, CalendarRange } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../dashboard/api';
+import { useAdminLayout } from '../dashboard/AdminLayout';
 
 const ToastNotification = ({ message, type, isVisible }) => {
   if (!isVisible) return null;
   const bg = type === 'success' ? 'bg-emerald-600' : 'bg-rose-600';
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`fixed bottom-6 right-6 px-6 py-3.5 rounded-lg shadow-xl text-white font-medium z-50 ${bg}`}
+      role="status"
+      className={`fixed bottom-6 right-6 px-5 py-3 rounded-xl shadow-lg text-white text-sm font-medium z-50 ${bg}`}
     >
       {message}
     </motion.div>
@@ -406,40 +425,50 @@ const Modal = ({ isOpen, onClose, title, children, onSubmit, submitButtonText, i
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
       onClick={onClose}
     >
       <motion.div
         initial={{ scale: 0.96, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="bg-white rounded-xl shadow-2xl w-full max-w-md border border-slate-200 overflow-hidden"
+        className="bg-white rounded-xl shadow-xl w-full max-w-md border border-slate-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-          <h3 className="text-xl font-semibold text-slate-900">{title}</h3>
-          <button onClick={onClose} className="p-1.5 hover:bg-slate-100 rounded-full transition">
-            <X className="w-5 h-5 text-slate-500" />
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/70">
+          <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1.5 hover:bg-slate-200/70 rounded-lg transition-colors cursor-pointer"
+            aria-label="Close modal"
+          >
+            <X className="w-4 h-4 text-slate-500" />
           </button>
         </div>
 
-        <div className="p-6 space-y-6">{children}</div>
+        <div className="p-6 space-y-4">{children}</div>
 
         {onSubmit && (
-          <div className="flex justify-end gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50">
+          <div className="flex justify-end gap-2.5 px-6 py-3.5 border-t border-slate-200 bg-slate-50">
             <button
+              type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition disabled:opacity-50"
+              className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
             >
               Cancel
             </button>
             <button
+              type="button"
               onClick={onSubmit}
               disabled={isSubmitting}
-              className={`px-6 py-2 text-sm font-medium text-white rounded-lg transition flex items-center gap-2 shadow-sm
-                          ${isSubmitting ? 'bg-slate-400 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-900'}`}
+              className={`px-5 py-2 text-sm font-medium text-white rounded-lg transition-colors flex items-center gap-2 shadow-2xs cursor-pointer ${
+                isSubmitting
+                  ? 'bg-slate-400 cursor-not-allowed'
+                  : 'bg-indigo-600 hover:bg-indigo-700'
+              }`}
             >
-              {isSubmitting && <Loader className="w-4 h-4" />}
+              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {submitButtonText}
             </button>
           </div>
@@ -451,7 +480,13 @@ const Modal = ({ isOpen, onClose, title, children, onSubmit, submitButtonText, i
 
 const PlanTypeManager = () => {
   const [planTypes, setPlanTypes] = useState([]);
-  const [form, setForm] = useState({ id: null, planName: '', description: '', interval: 'Monthly', monthCount: 1 });
+  const [form, setForm] = useState({
+    id: null,
+    planName: '',
+    description: '',
+    interval: 'Monthly',
+    monthCount: 1,
+  });
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -460,6 +495,12 @@ const PlanTypeManager = () => {
   const [toastType, setToastType] = useState('success');
   const [isToastVisible, setIsToastVisible] = useState(false);
   const navigate = useNavigate();
+  const { setPageTitle } = useAdminLayout();
+
+  useEffect(() => {
+    setPageTitle('Plan Types');
+    return () => setPageTitle(null);
+  }, [setPageTitle]);
 
   const intervals = ['Monthly', 'Quarterly', 'Yearly'];
 
@@ -477,11 +518,11 @@ const PlanTypeManager = () => {
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   useEffect(() => {
-      const token = localStorage.getItem("token");
-      if (!token) {
-        navigate("/login");
-      }
-  }, []);
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/login-admin');
+    }
+  }, [navigate]);
 
   useEffect(() => {
     const fetchPlanTypes = async () => {
@@ -498,11 +539,17 @@ const PlanTypeManager = () => {
       }
     };
     fetchPlanTypes();
-  }, [showToast]);
+  }, [API_BASE_URL, showToast]);
 
   const openCreateModal = () => {
     setIsCreatingNew(true);
-    setForm({ id: null, planName: '', description: '', interval: 'Monthly', monthCount: 1 });
+    setForm({
+      id: null,
+      planName: '',
+      description: '',
+      interval: 'Monthly',
+      monthCount: 1,
+    });
     setIsEditModalOpen(true);
   };
 
@@ -515,19 +562,25 @@ const PlanTypeManager = () => {
   const closeModal = () => {
     setIsEditModalOpen(false);
     setTimeout(() => {
-      setForm({ id: null, planName: '', description: '', interval: 'Monthly', monthCount: 1 });
+      setForm({
+        id: null,
+        planName: '',
+        description: '',
+        interval: 'Monthly',
+        monthCount: 1,
+      });
     }, 300);
   };
 
   const handleIntervalChange = (e) => {
     const val = e.target.value;
     const months = val === 'Quarterly' ? 3 : val === 'Yearly' ? 12 : 1;
-    setForm(prev => ({ ...prev, interval: val, monthCount: months }));
+    setForm((prev) => ({ ...prev, interval: val, monthCount: months }));
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async () => {
@@ -564,13 +617,16 @@ const PlanTypeManager = () => {
       const saved = await res.json();
       const plan = saved.data || saved;
 
-      setPlanTypes(prev =>
+      setPlanTypes((prev) =>
         isCreatingNew
           ? [...prev, plan]
-          : prev.map(p => p.id === plan.id ? plan : p)
+          : prev.map((p) => (p.id === plan.id ? plan : p))
       );
 
-      showToast(`Plan "${plan.planName}" ${isCreatingNew ? 'created' : 'updated'}`, 'success');
+      showToast(
+        `Plan "${plan.planName}" ${isCreatingNew ? 'created' : 'updated'}`,
+        'success'
+      );
       closeModal();
     } catch (err) {
       showToast(err.message || 'Operation failed', 'error');
@@ -579,108 +635,160 @@ const PlanTypeManager = () => {
     }
   };
 
+  const monthlyCount = planTypes.filter(
+    (p) => (p.interval || '').toLowerCase() === 'monthly'
+  ).length;
+  const quarterlyCount = planTypes.filter(
+    (p) => (p.interval || '').toLowerCase() === 'quarterly'
+  ).length;
+  const yearlyCount = planTypes.filter(
+    (p) => (p.interval || '').toLowerCase() === 'yearly'
+  ).length;
+
   return (
-    <>
-      <div className="min-h-screen bg-slate-50/70 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="space-y-6">
+      {/* Live Summary Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Total Plan Types</p>
+            <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">
+              {planTypes.length}
+            </p>
+          </div>
+          <div className="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <Layers size={20} />
+          </div>
+        </div>
 
-          {/* Header */}
-          <div className="mb-10 flex items-start justify-between">
-                      
-                      {/* Left Side */}
-                      <div>
-                        <h1 className="text-3xl font-semibold text-slate-900">
-                          Plan Types
-                        </h1>
-                        <p className="mt-2 text-slate-600">
-                          Manage subscription billing cycles and intervals
-                        </p>
-                      </div>
-          
-                      {/* Right Side - Home Button */}
-                      <button
-                        onClick={() => navigate("/admin")}
-                        className="p-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition"
-                      >
-                        <Home size={20} />
-                      </button>
-                    </div>
+        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Monthly</p>
+            <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">
+              {monthlyCount}
+            </p>
+          </div>
+          <div className="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+            <CalendarRange size={18} />
+          </div>
+        </div>
 
-          {/* Main content */}
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            {/* Header bar */}
-            <div className="px-6 py-5 border-b border-slate-200 bg-slate-50/60">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <h2 className="text-xl font-semibold text-slate-900">
-                  Available Plans <span className="text-slate-500 font-normal">({planTypes.length})</span>
-                </h2>
-                <button
-                  onClick={openCreateModal}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-900 transition shadow-sm"
-                >
-                  <Plus className="w-4 h-4" />
-                  Add Plan Type
-                </button>
-              </div>
+        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Quarterly</p>
+            <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">
+              {quarterlyCount}
+            </p>
+          </div>
+          <div className="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+            <CalendarRange size={18} />
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Yearly</p>
+            <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">
+              {yearlyCount}
+            </p>
+          </div>
+          <div className="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+            <CalendarRange size={18} />
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 className="text-base sm:text-lg font-semibold text-slate-900">
+              Available Plan Types{' '}
+              <span className="ml-1.5 px-2 py-0.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700 tabular-nums">
+                {planTypes.length}
+              </span>
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Define subscription billing tiers, intervals, and month durations
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-2xs cursor-pointer self-start sm:self-auto"
+          >
+            <Plus className="w-4 h-4" />
+            Add Plan Type
+          </button>
+        </div>
+
+        <div className="p-5 sm:p-6">
+          {isLoading ? (
+            <div className="text-center py-16 text-slate-500">
+              <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mx-auto mb-3" />
+              <p className="text-sm font-medium">Loading plan types…</p>
             </div>
-
-            {/* Body */}
-            <div className="p-6 lg:p-8">
-              {isLoading ? (
-                <div className="text-center py-20 text-slate-500">
-                  <Loader className="w-10 h-10 animate-spin mx-auto mb-3" />
-                  <p>Loading plan types…</p>
-                </div>
-              ) : planTypes.length === 0 ? (
-                <div className="text-center py-20 text-slate-500">
-                  <div className="mx-auto w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-6">
-                    <Plus className="w-8 h-8 text-slate-400" />
-                  </div>
-                  <p className="text-lg font-medium text-slate-700 mb-2">No plan types defined yet</p>
-                  <button
-                    onClick={openCreateModal}
-                    className="text-slate-700 hover:text-slate-900 font-medium"
+          ) : planTypes.length === 0 ? (
+            <div className="text-center py-14 text-slate-500">
+              <div className="mx-auto w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mb-4">
+                <Plus className="w-6 h-6 text-slate-400" />
+              </div>
+              <p className="text-sm font-medium text-slate-700 mb-1.5">
+                No plan types defined yet
+              </p>
+              <button
+                type="button"
+                onClick={openCreateModal}
+                className="text-xs sm:text-sm text-indigo-600 hover:text-indigo-700 font-medium cursor-pointer"
+              >
+                Create your first plan type →
+              </button>
+            </div>
+          ) : (
+            <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <AnimatePresence>
+                {planTypes.map((plan) => (
+                  <motion.div
+                    key={plan.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 hover:shadow-xs transition-all flex flex-col justify-between"
                   >
-                    Create your first plan type →
-                  </button>
-                </div>
-              ) : (
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {planTypes.map((plan) => (
-                    <motion.div
-                      key={plan.id}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="bg-white border border-slate-200 rounded-lg p-6 hover:border-slate-300 hover:shadow transition-all group"
-                    >
-                      <div className="flex justify-between items-start mb-4">
-                        <h3 className="text-lg font-semibold text-slate-900">{plan.planName}</h3>
+                    <div>
+                      <div className="flex justify-between items-start gap-2 mb-2.5">
+                        <h3 className="text-base font-semibold text-slate-900">
+                          {plan.planName}
+                        </h3>
                         <button
+                          type="button"
                           onClick={() => openEditModal(plan)}
-                          className="opacity-60 hover:opacity-100 transition p-1.5 -m-1.5 rounded hover:bg-slate-100"
+                          aria-label={`Edit ${plan.planName}`}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors cursor-pointer shrink-0"
                         >
-                          <Edit className="w-4 h-4 text-slate-600" />
+                          <Edit className="w-4 h-4" />
                         </button>
                       </div>
 
-                      <p className="text-sm text-slate-600 mb-6 line-clamp-3">
+                      <p className="text-xs sm:text-sm text-slate-600 mb-5 line-clamp-3">
                         {plan.description || 'No description'}
                       </p>
+                    </div>
 
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="inline-flex px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">
-                          {plan.interval}
-                        </span>
-                        <span className="font-semibold text-slate-800 tabular-nums">
-                          {plan.monthCount} {plan.monthCount === 1 ? 'month' : 'months'}
-                        </span>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
+                    <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 font-medium">
+                        {plan.interval}
+                      </span>
+                      <span className="font-semibold text-slate-800 tabular-nums">
+                        {plan.monthCount}{' '}
+                        {plan.monthCount === 1 ? 'month' : 'months'}
+                      </span>
+                    </div>
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             </div>
-          </div>
+          )}
         </div>
       </div>
 
@@ -690,13 +798,15 @@ const PlanTypeManager = () => {
         onClose={closeModal}
         title={isCreatingNew ? 'New Plan Type' : 'Edit Plan Type'}
         onSubmit={handleSubmit}
-        submitButtonText={isSubmitting ? 'Saving…' : (isCreatingNew ? 'Create' : 'Update')}
+        submitButtonText={
+          isSubmitting ? 'Saving…' : isCreatingNew ? 'Create' : 'Update'
+        }
         isSubmitting={isSubmitting}
       >
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Plan Name
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              Plan Name <span className="text-rose-600">*</span>
             </label>
             <input
               type="text"
@@ -704,14 +814,14 @@ const PlanTypeManager = () => {
               value={form.planName}
               onChange={handleChange}
               placeholder="e.g. Professional, Team"
-              className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none transition"
+              className="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 outline-none transition"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Description
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
+              Description <span className="text-rose-600">*</span>
             </label>
             <textarea
               name="description"
@@ -719,33 +829,35 @@ const PlanTypeManager = () => {
               value={form.description}
               onChange={handleChange}
               placeholder="Brief explanation of what this plan includes…"
-              className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none transition resize-none"
+              className="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 outline-none transition resize-none"
               required
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Billing Interval
               </label>
               <select
                 name="interval"
                 value={form.interval}
                 onChange={handleIntervalChange}
-                className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 bg-white outline-none transition"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 bg-white outline-none transition"
               >
-                {intervals.map(i => (
-                  <option key={i} value={i}>{i}</option>
+                {intervals.map((i) => (
+                  <option key={i} value={i}>
+                    {i}
+                  </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label className="block text-xs font-medium text-slate-700 mb-1.5">
                 Duration (months)
               </label>
-              <div className="w-full px-4 py-2.5 border border-slate-200 rounded-lg bg-slate-50 text-slate-700 font-medium text-center">
+              <div className="w-full px-3.5 py-2 border border-slate-200 rounded-lg bg-slate-50 text-slate-800 font-semibold text-sm text-center tabular-nums">
                 {form.monthCount}
               </div>
             </div>
@@ -758,7 +870,7 @@ const PlanTypeManager = () => {
         type={toastType}
         isVisible={isToastVisible}
       />
-    </>
+    </div>
   );
 };
 

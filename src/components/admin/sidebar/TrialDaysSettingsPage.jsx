@@ -1,75 +1,62 @@
 // import React, { useState, useEffect, useCallback } from 'react';
 // import { motion } from 'framer-motion';
+// import { Loader, Save, Home } from 'lucide-react';
+// import { useNavigate } from "react-router-dom";
+// import { apiFetch } from '../dashboard/api';
 
-// // Reuse your existing SVG icons style
-// const Save = (props) => (
-//   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
-//        stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-//     <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-//     <path d="M17 21v-8H7v8" />
-//     <path d="M7 3v5h8" />
-//   </svg>
-// );
-
-// const Loader2 = (props) => (
-//   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
-//        stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-//        className="animate-spin">
-//     <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-//   </svg>
-// );
-
-// // Toast Notification (reused from your ApplicationManager)
 // const ToastNotification = ({ message, type, isVisible }) => {
 //   if (!isVisible) return null;
-//   const bg = type === 'success' ? 'bg-emerald-600' : 'bg-red-600';
+//   const bg = type === 'success' ? 'bg-emerald-600' : 'bg-rose-600';
 //   return (
-//     <div className={`fixed bottom-6 right-6 px-6 py-3 rounded shadow-2xl text-white font-medium z-50 
-//                      transition-all duration-300 transform translate-y-0 opacity-100 ${bg}`}>
+//     <div className={`fixed bottom-6 right-6 px-6 py-3.5 rounded-lg shadow-xl text-white font-medium z-50 
+//                      transition-all duration-300 ${bg}`}>
 //       {message}
 //     </div>
 //   );
 // };
 
-// // Modal (reused from your ApplicationManager)
 // const Modal = ({ isOpen, onClose, title, children, onSubmit, submitButtonText, isSubmitting }) => {
 //   if (!isOpen) return null;
 
 //   return (
-//     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
+//     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onClick={onClose}>
 //       <motion.div
-//         initial={{ opacity: 0, scale: 0.95 }}
+//         initial={{ opacity: 0, scale: 0.96 }}
 //         animate={{ opacity: 1, scale: 1 }}
-//         className="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden"
+//         exit={{ opacity: 0, scale: 0.96 }}
+//         className="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200"
 //         onClick={(e) => e.stopPropagation()}
 //       >
-//         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
-//           <h3 className="text-2xl font-bold text-gray-900">{title}</h3>
-//           <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full transition">
-//             <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-//               <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+//         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+//           <h3 className="text-xl font-semibold text-slate-900">{title}</h3>
+//           <button 
+//             onClick={onClose} 
+//             className="p-1.5 hover:bg-slate-100 rounded-full transition text-slate-500 hover:text-slate-700"
+//           >
+//             <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+//               <path d="M18 6 6 18M6 6l12 12" />
 //             </svg>
 //           </button>
 //         </div>
 
-//         <div className="p-6">{children}</div>
+//         <div className="p-6 space-y-6">{children}</div>
 
 //         {onSubmit && (
-//           <div className="flex justify-end gap-4 px-6 py-5 border-t border-gray-100 bg-gray-50">
+//           <div className="flex justify-end gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50">
 //             <button
 //               onClick={onClose}
 //               disabled={isSubmitting}
-//               className="px-6 py-2.5 text-gray-700 font-medium hover:bg-gray-200 rounded-lg transition"
+//               className="px-5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition disabled:opacity-50"
 //             >
 //               Cancel
 //             </button>
 //             <button
 //               onClick={onSubmit}
 //               disabled={isSubmitting}
-//               className="px-8 py-2.5 bg-violet-600 text-white font-semibold rounded-lg hover:bg-violet-700 
-//                          disabled:opacity-60 flex items-center gap-2 transition shadow-md"
+//               className={`px-6 py-2 text-sm font-medium text-white rounded-lg transition flex items-center gap-2 shadow-sm
+//                           ${isSubmitting ? 'bg-slate-400 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-900'}`}
 //             >
-//               {isSubmitting && <Loader2 className="w-5 h-5" />}
+//               {isSubmitting && <Loader className="w-4 h-4" />}
 //               {submitButtonText}
 //             </button>
 //           </div>
@@ -88,19 +75,28 @@
 //   const [toastType, setToastType] = useState('success');
 //   const [isToastVisible, setIsToastVisible] = useState(false);
 //   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+//   const navigate = useNavigate();
 
 //   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
-//   const showToast = useCallback((message, type = 'success', duration = 4000) => {
+//   const showToast = useCallback((message, type = 'success', duration = 3800) => {
 //     setIsToastVisible(false);
 //     setTimeout(() => {
 //       setToastMessage(message);
 //       setToastType(type);
 //       setIsToastVisible(true);
-//     }, 100);
+//     }, 80);
 //     clearTimeout(window.trialToastTimer);
 //     window.trialToastTimer = setTimeout(() => setIsToastVisible(false), duration);
 //   }, []);
+
+//   useEffect(() => {
+//         const token = localStorage.getItem("token");
+//         if (!token) {
+//           navigate("/login");
+//         }
+//   }, []);
+  
 
 //   useEffect(() => {
 //     loadSetting();
@@ -109,21 +105,19 @@
 //   const loadSetting = async () => {
 //     setLoading(true);
 //     try {
-//       const res = await fetch(`${API_BASE_URL}/api/admin/getTrail/subscription.trial-days`, {
+//       const res = await apiFetch(`${API_BASE_URL}/api/admin/getTrail/subscription.trial-days`, {
 //         method: 'GET',
-//         headers: {
-//           'Accept': 'application/json',
-//         },
+//         headers: { 'Accept': 'application/json' },
 //       });
 
-//       if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+//       if (!res.ok) throw new Error(`Status: ${res.status}`);
 
 //       const data = await res.json();
 //       setValue(data.value || '0');
 //       setDescription(data.description || '');
-//       showToast(`Loaded: ${data.value || '0'} days`, 'success');
+//       showToast(`Current trial: ${data.value || '0'} days`, 'success');
 //     } catch (err) {
-//       console.error('Failed to load trial setting:', err);
+//       console.error(err);
 //       showToast('Failed to load trial setting', 'error');
 //       setValue('0');
 //     } finally {
@@ -134,7 +128,7 @@
 //   const handleSave = async () => {
 //     const num = parseInt(value.trim(), 10);
 //     if (isNaN(num) || num < 0 || num > 730) {
-//       showToast('Please enter a number between 0 and 730', 'error');
+//       showToast('Value must be 0–730 days', 'error');
 //       return;
 //     }
 
@@ -146,7 +140,7 @@
 //         description: description.trim() || 'Global trial period in days for first-time subscribers (0 = disabled)',
 //       };
 
-//       const res = await fetch(`${API_BASE_URL}/api/admin/updateTrail`, {
+//       const res = await apiFetch(`${API_BASE_URL}/api/admin/updateTrail`, {
 //         method: 'POST',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -157,29 +151,26 @@
 
 //       if (!res.ok) {
 //         const errData = await res.json().catch(() => ({}));
-//         throw new Error(errData.message || `HTTP error! Status: ${res.status}`);
+//         throw new Error(errData.message || `Status: ${res.status}`);
 //       }
 
-//       showToast(`Trial period updated to ${num} days`, 'success');
-//       loadSetting(); // refresh
+//       showToast(`Trial updated to ${num} days`, 'success');
+//       loadSetting();
 //       setIsEditModalOpen(false);
 //     } catch (err) {
-//       console.error('Failed to save trial setting:', err);
-//       showToast(err.message || 'Failed to save trial setting', 'error');
+//       console.error(err);
+//       showToast(err.message || 'Save failed', 'error');
 //     } finally {
 //       setSaving(false);
 //     }
 //   };
 
-//   const openEditModal = () => setIsEditModalOpen(true);
-//   const closeModal = () => setIsEditModalOpen(false);
-
 //   if (loading) {
 //     return (
-//       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
+//       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
 //         <div className="text-center">
-//           <Loader2 className="w-12 h-12 text-violet-600 mx-auto mb-4 animate-spin" />
-//           <p className="text-gray-600 text-lg">Loading trial configuration...</p>
+//           <Loader className="w-10 h-10 text-slate-600 animate-spin mx-auto mb-3" />
+//           <p className="text-slate-600">Loading configuration…</p>
 //         </div>
 //       </div>
 //     );
@@ -187,55 +178,74 @@
 
 //   return (
 //     <>
-//       <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-//         <div className="max-w-5xl mx-auto px-6 py-12">
+//       <div className="min-h-screen bg-slate-50/70">
+//         <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-10 lg:py-14">
 //           {/* Header */}
-//           <div className="mb-10">
-//             <h1 className="text-4xl font-bold text-gray-900">Trial Period Settings</h1>
-//             <p className="text-lg text-gray-600 mt-2">
-//               Configure the global free trial duration for all first-time subscribers
-//             </p>
-//           </div>
+//           <div className="mb-10 flex items-start justify-between">
+                      
+//                       {/* Left Side */}
+//                       <div>
+//                         <h1 className="text-3xl font-semibold text-slate-900">
+//                           Trial Period
+//                         </h1>
+//                         <p className="mt-2 text-slate-600">
+//                           Set the default free trial duration offered to new subscribers
+//                         </p>
+//                       </div>
+          
+//                       {/* Right Side - Home Button */}
+//                       <button
+//                         onClick={() => navigate("/admin")}
+//                         className="p-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition"
+//                       >
+//                         <Home size={20} />
+//                       </button>
+//                     </div>
 
 //           {/* Main Card */}
 //           <motion.div
-//             initial={{ opacity: 0, y: 20 }}
+//             initial={{ opacity: 0, y: 12 }}
 //             animate={{ opacity: 1, y: 0 }}
-//             className="bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden"
+//             className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden"
 //           >
 //             {/* Card Header */}
-//             <div className="bg-gradient-to-r from-violet-600 to-purple-700 px-8 py-5 text-white">
-//               <div className="flex justify-between items-center">
+//             <div className="px-6 py-5 border-b border-slate-200 bg-slate-50/70">
+//               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 //                 <div>
-//                   <h2 className="text-2xl font-bold">Global Trial Duration</h2>
-//                   <p className="text-violet-100 mt-1">Applies to all plans • First-time users only</p>
+//                   <h2 className="text-xl font-semibold text-slate-900">Free Trial Duration</h2>
+//                   <p className="text-sm text-slate-600 mt-0.5">
+//                     Applies automatically to first-time subscriptions only
+//                   </p>
 //                 </div>
 //                 <button
-//                   onClick={openEditModal}
-//                   className="px-6 py-2.5 bg-white text-violet-700 font-bold rounded-lg shadow-lg 
-//                              hover:shadow-xl hover:bg-gray-50 transition-all flex items-center gap-2"
+//                   onClick={() => setIsEditModalOpen(true)}
+//                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-900 transition shadow-sm"
 //                 >
-//                   <Save className="w-5 h-5" /> Edit Trial Days
+//                   <Save className="w-4 h-4" />
+//                   Edit Settings
 //                 </button>
 //               </div>
 //             </div>
 
 //             {/* Content */}
-//             <div className="p-8">
-//               <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-//                 <div className="flex items-center justify-between mb-4">
+//             <div className="p-6 sm:p-8">
+//               <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
+//                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
 //                   <div>
-//                     <h3 className="text-xl font-bold text-gray-900">Current Trial Period</h3>
-//                     <p className="text-sm text-gray-500 mt-1">Applies automatically on first subscription</p>
+//                     <h3 className="text-lg font-medium text-slate-900">Current Setting</h3>
+//                     <p className="text-sm text-slate-500 mt-1">
+//                       Duration offered on first subscription
+//                     </p>
 //                   </div>
-//                   <div className="text-4xl font-bold text-violet-700">
-//                     {value} <span className="text-2xl font-medium">days</span>
+//                   <div className="text-5xl font-bold text-slate-800 tabular-nums">
+//                     {value}
+//                     <span className="text-2xl font-medium text-slate-500 ml-1">days</span>
 //                   </div>
 //                 </div>
 
-//                 <div className="mt-6 text-sm text-gray-600 bg-white p-4 rounded border border-gray-200">
-//                   <strong>Note:</strong> Set to <strong>0</strong> to disable free trials completely.
-//                   Maximum allowed value is 730 days (~2 years).
+//                 <div className="mt-6 pt-5 border-t border-slate-200 text-sm text-slate-600">
+//                   <strong>Tip:</strong> Use <strong>0</strong> to disable free trials for all new users.<br />
+//                   Recommended range: 0–90 days. Maximum: 730 days (≈2 years).
 //                 </div>
 //               </div>
 //             </div>
@@ -246,15 +256,15 @@
 //       {/* Edit Modal */}
 //       <Modal
 //         isOpen={isEditModalOpen}
-//         onClose={closeModal}
-//         title="Configure Global Trial Period"
+//         onClose={() => setIsEditModalOpen(false)}
+//         title="Edit Trial Period"
 //         onSubmit={handleSave}
-//         submitButtonText={saving ? 'Saving...' : 'Save Trial Duration'}
+//         submitButtonText={saving ? 'Saving…' : 'Save Changes'}
 //         isSubmitting={saving}
 //       >
 //         <div className="space-y-6">
 //           <div>
-//             <label className="block text-sm font-semibold text-gray-700 mb-2">
+//             <label className="block text-sm font-medium text-slate-700 mb-2">
 //               Trial Duration (days)
 //             </label>
 //             <input
@@ -263,34 +273,33 @@
 //               max="730"
 //               value={value}
 //               onChange={(e) => setValue(e.target.value)}
-//               placeholder="e.g. 14, 30, 60"
-//               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 
-//                          focus:ring-violet-500 focus:border-violet-500 outline-none transition"
+//               placeholder="14, 30, 60…"
+//               className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none transition disabled:opacity-60"
 //             />
-//             <p className="text-xs text-gray-500 mt-2">
-//               0 = No trial • Recommended: 0–90 days
+//             <p className="mt-1.5 text-xs text-slate-500">
+//               0 = disabled • Suggested: 0–90 days
 //             </p>
 //           </div>
 
 //           <div>
-//             <label className="block text-sm font-semibold text-gray-700 mb-2">
-//               Description (optional, for admin reference)
+//             <label className="block text-sm font-medium text-slate-700 mb-2">
+//               Internal Note / Description
 //             </label>
 //             <textarea
 //               value={description}
 //               onChange={(e) => setDescription(e.target.value)}
 //               placeholder="Global trial period in days for first-time subscribers (0 = disabled)"
-//               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 
-//                          focus:ring-violet-500 focus:border-violet-500 outline-none transition min-h-[100px]"
+//               rows={3}
+//               className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none transition resize-none"
 //             />
 //           </div>
 //         </div>
 //       </Modal>
 
-//       <ToastNotification 
-//         message={toastMessage} 
-//         type={toastType} 
-//         isVisible={isToastVisible} 
+//       <ToastNotification
+//         message={toastMessage}
+//         type={toastType}
+//         isVisible={isToastVisible}
 //       />
 //     </>
 //   );
@@ -307,20 +316,26 @@
 
 
 
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { Loader, Save, Home } from 'lucide-react';
-import { useNavigate } from "react-router-dom";
+import { Loader2, Edit, Clock, CheckCircle2, Ban, X, Info } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../dashboard/api';
+import { useAdminLayout } from '../dashboard/AdminLayout';
 
 const ToastNotification = ({ message, type, isVisible }) => {
   if (!isVisible) return null;
   const bg = type === 'success' ? 'bg-emerald-600' : 'bg-rose-600';
   return (
-    <div className={`fixed bottom-6 right-6 px-6 py-3.5 rounded-lg shadow-xl text-white font-medium z-50 
-                     transition-all duration-300 ${bg}`}>
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      role="status"
+      className={`fixed bottom-6 right-6 px-5 py-3 rounded-xl shadow-lg text-white text-sm font-medium z-50 ${bg}`}
+    >
       {message}
-    </div>
+    </motion.div>
   );
 };
 
@@ -328,44 +343,52 @@ const Modal = ({ isOpen, onClose, title, children, onSubmit, submitButtonText, i
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
+      onClick={onClose}
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.96 }}
-        className="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200"
+        className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden border border-slate-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-          <h3 className="text-xl font-semibold text-slate-900">{title}</h3>
-          <button 
-            onClick={onClose} 
-            className="p-1.5 hover:bg-slate-100 rounded-full transition text-slate-500 hover:text-slate-700"
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/70">
+          <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="p-1.5 hover:bg-slate-200/70 rounded-lg transition-colors text-slate-500 hover:text-slate-700 cursor-pointer"
           >
-            <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-6 space-y-6">{children}</div>
+        <div className="p-6 space-y-4">{children}</div>
 
         {onSubmit && (
-          <div className="flex justify-end gap-3 px-6 py-4 border-t border-slate-200 bg-slate-50">
+          <div className="flex justify-end gap-2.5 px-6 py-3.5 border-t border-slate-200 bg-slate-50">
             <button
+              type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition disabled:opacity-50"
+              className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
             >
               Cancel
             </button>
             <button
+              type="button"
               onClick={onSubmit}
               disabled={isSubmitting}
-              className={`px-6 py-2 text-sm font-medium text-white rounded-lg transition flex items-center gap-2 shadow-sm
-                          ${isSubmitting ? 'bg-slate-400 cursor-not-allowed' : 'bg-slate-800 hover:bg-slate-900'}`}
+              className={`px-5 py-2 text-sm font-medium text-white rounded-lg transition-colors flex items-center gap-2 shadow-2xs cursor-pointer ${
+                isSubmitting
+                  ? 'bg-slate-400 cursor-not-allowed'
+                  : 'bg-indigo-600 hover:bg-indigo-700'
+              }`}
             >
-              {isSubmitting && <Loader className="w-4 h-4" />}
+              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {submitButtonText}
             </button>
           </div>
@@ -385,6 +408,12 @@ const TrialDaysSettingsPage = () => {
   const [isToastVisible, setIsToastVisible] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const navigate = useNavigate();
+  const { setPageTitle } = useAdminLayout();
+
+  useEffect(() => {
+    setPageTitle('Trial Days Settings');
+    return () => setPageTitle(null);
+  }, [setPageTitle]);
 
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
@@ -400,12 +429,11 @@ const TrialDaysSettingsPage = () => {
   }, []);
 
   useEffect(() => {
-        const token = localStorage.getItem("token");
-        if (!token) {
-          navigate("/login");
-        }
-  }, []);
-  
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/login-admin');
+    }
+  }, [navigate]);
 
   useEffect(() => {
     loadSetting();
@@ -414,10 +442,13 @@ const TrialDaysSettingsPage = () => {
   const loadSetting = async () => {
     setLoading(true);
     try {
-      const res = await apiFetch(`${API_BASE_URL}/api/admin/getTrail/subscription.trial-days`, {
-        method: 'GET',
-        headers: { 'Accept': 'application/json' },
-      });
+      const res = await apiFetch(
+        `${API_BASE_URL}/api/admin/getTrail/subscription.trial-days`,
+        {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+        }
+      );
 
       if (!res.ok) throw new Error(`Status: ${res.status}`);
 
@@ -446,14 +477,16 @@ const TrialDaysSettingsPage = () => {
       const payload = {
         key: 'subscription.trial-days',
         value: num.toString(),
-        description: description.trim() || 'Global trial period in days for first-time subscribers (0 = disabled)',
+        description:
+          description.trim() ||
+          'Global trial period in days for first-time subscribers (0 = disabled)',
       };
 
       const res = await apiFetch(`${API_BASE_URL}/api/admin/updateTrail`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify(payload),
       });
@@ -474,93 +507,127 @@ const TrialDaysSettingsPage = () => {
     }
   };
 
+  const numericDays = parseInt(value, 10) || 0;
+  const isTrialEnabled = numericDays > 0;
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="text-center">
-          <Loader className="w-10 h-10 text-slate-600 animate-spin mx-auto mb-3" />
-          <p className="text-slate-600">Loading configuration…</p>
-        </div>
+      <div className="bg-white rounded-xl border border-slate-200 p-16 flex flex-col items-center justify-center text-slate-500">
+        <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mb-2.5" />
+        <p className="text-sm font-medium">Loading trial configuration…</p>
       </div>
     );
   }
 
   return (
-    <>
-      <div className="min-h-screen bg-slate-50/70">
-        <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-10 lg:py-14">
-          {/* Header */}
-          <div className="mb-10 flex items-start justify-between">
-                      
-                      {/* Left Side */}
-                      <div>
-                        <h1 className="text-3xl font-semibold text-slate-900">
-                          Trial Period
-                        </h1>
-                        <p className="mt-2 text-slate-600">
-                          Set the default free trial duration offered to new subscribers
-                        </p>
-                      </div>
-          
-                      {/* Right Side - Home Button */}
-                      <button
-                        onClick={() => navigate("/admin")}
-                        className="p-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition"
-                      >
-                        <Home size={20} />
-                      </button>
-                    </div>
+    <div className="space-y-6">
+      {/* Live Status Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Configured Trial Length</p>
+            <p className="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">
+              {numericDays}{' '}
+              <span className="text-sm font-normal text-slate-500">
+                {numericDays === 1 ? 'day' : 'days'}
+              </span>
+            </p>
+          </div>
+          <div className="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <Clock size={20} />
+          </div>
+        </div>
 
-          {/* Main Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden"
+        <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500">Trial Eligibility Status</p>
+            <div className="mt-1.5">
+              {isTrialEnabled ? (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  Enabled for New Subscribers
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80">
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                  Disabled (0 Days)
+                </span>
+              )}
+            </div>
+          </div>
+          <div
+            className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+              isTrialEnabled
+                ? 'bg-emerald-50 text-emerald-600'
+                : 'bg-slate-100 text-slate-500'
+            }`}
           >
-            {/* Card Header */}
-            <div className="px-6 py-5 border-b border-slate-200 bg-slate-50/70">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                  <h2 className="text-xl font-semibold text-slate-900">Free Trial Duration</h2>
-                  <p className="text-sm text-slate-600 mt-0.5">
-                    Applies automatically to first-time subscriptions only
-                  </p>
-                </div>
-                <button
-                  onClick={() => setIsEditModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-900 transition shadow-sm"
-                >
-                  <Save className="w-4 h-4" />
-                  Edit Settings
-                </button>
-              </div>
-            </div>
-
-            {/* Content */}
-            <div className="p-6 sm:p-8">
-              <div className="bg-slate-50 rounded-lg p-6 border border-slate-200">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-                  <div>
-                    <h3 className="text-lg font-medium text-slate-900">Current Setting</h3>
-                    <p className="text-sm text-slate-500 mt-1">
-                      Duration offered on first subscription
-                    </p>
-                  </div>
-                  <div className="text-5xl font-bold text-slate-800 tabular-nums">
-                    {value}
-                    <span className="text-2xl font-medium text-slate-500 ml-1">days</span>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-slate-200 text-sm text-slate-600">
-                  <strong>Tip:</strong> Use <strong>0</strong> to disable free trials for all new users.<br />
-                  Recommended range: 0–90 days. Maximum: 730 days (≈2 years).
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            {isTrialEnabled ? <CheckCircle2 size={20} /> : <Ban size={20} />}
+          </div>
         </div>
       </div>
+
+      {/* Main Configuration Card */}
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden"
+      >
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 className="text-base sm:text-lg font-semibold text-slate-900">
+              Free Trial Duration
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Applies automatically to first-time subscriptions across eligible plans
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsEditModalOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-2xs cursor-pointer self-start sm:self-auto"
+          >
+            <Edit className="w-4 h-4" />
+            Edit Settings
+          </button>
+        </div>
+
+        <div className="p-5 sm:p-6 space-y-5">
+          <div className="bg-slate-50/90 rounded-xl p-5 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm sm:text-base font-semibold text-slate-900">
+                  Global Trial Setting
+                </h3>
+                <span className="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">
+                  subscription.trial-days
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600">
+                {description ||
+                  'Global trial period in days for first-time subscribers (0 = disabled)'}
+              </p>
+            </div>
+
+            <div className="flex items-baseline gap-1.5 shrink-0">
+              <span className="text-3xl sm:text-4xl font-bold text-slate-900 tabular-nums">
+                {value}
+              </span>
+              <span className="text-sm font-medium text-slate-500">days</span>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2.5 rounded-lg bg-indigo-50/50 border border-indigo-100 px-4 py-3 text-xs sm:text-sm text-slate-600">
+            <Info size={16} className="text-indigo-600 shrink-0 mt-0.5" />
+            <div>
+              Use <strong className="text-slate-900">0</strong> to disable free trials
+              for all new users. Recommended range: <strong className="text-slate-900">0–90 days</strong>{' '}
+              (maximum allowed: 730 days).
+            </div>
+          </div>
+        </div>
+      </motion.div>
 
       {/* Edit Modal */}
       <Modal
@@ -571,9 +638,9 @@ const TrialDaysSettingsPage = () => {
         submitButtonText={saving ? 'Saving…' : 'Save Changes'}
         isSubmitting={saving}
       >
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
               Trial Duration (days)
             </label>
             <input
@@ -583,7 +650,7 @@ const TrialDaysSettingsPage = () => {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder="14, 30, 60…"
-              className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none transition disabled:opacity-60"
+              className="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 outline-none transition disabled:opacity-60"
             />
             <p className="mt-1.5 text-xs text-slate-500">
               0 = disabled • Suggested: 0–90 days
@@ -591,7 +658,7 @@ const TrialDaysSettingsPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
+            <label className="block text-xs font-medium text-slate-700 mb-1.5">
               Internal Note / Description
             </label>
             <textarea
@@ -599,7 +666,7 @@ const TrialDaysSettingsPage = () => {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Global trial period in days for first-time subscribers (0 = disabled)"
               rows={3}
-              className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none transition resize-none"
+              className="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 outline-none transition resize-none"
             />
           </div>
         </div>
@@ -610,7 +677,7 @@ const TrialDaysSettingsPage = () => {
         type={toastType}
         isVisible={isToastVisible}
       />
-    </>
+    </div>
   );
 };
 

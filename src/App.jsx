@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Subscription from './components/subscription/Subscription';
@@ -26,11 +26,17 @@ import TermsOfService from './components/support/TermsOfService';
 import PrivacyPolicy from './components/support/PrivacyPolicy';
 import Faq from './components/support/Faq';
 import AdminLogin from './components/admin/signin/AdminLogin';
-import AdminSignup from './components/admin/signin/AdminSignup';
+// import AdminSignup from './components/admin/signin/AdminSignup';
 import AdminRoute from './components/admin/dashboard/AdminRoute';
 import JoinPage from './components/join/JoinPage';
+import AdminManagement from './components/admin/sidebar/AdminManagement';
+import AdminLayout from './components/admin/dashboard/AdminLayout';
 
 function App() {
+  const { pathname } = useLocation();
+  const isAdminArea =
+    pathname.startsWith('/admin') || pathname.startsWith('/login-admin');
+
   return (
     <>
       <ErrorBoundary>
@@ -40,67 +46,24 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/subscription" element={<Subscription />} />
               <Route path="/login-admin" element={<AdminLogin />} />
-              <Route path="/signup-admin" element={<AdminSignup />} />
+              {/* <Route path="/signup-admin" element={<AdminSignup />} /> */}
               <Route path="/join/:tenantId" element={<JoinPage />} />
-              {/* <Route path="/admin" element={<AdminLookUp />} /> */}
-              {/* <Route path="/admin/add-application" element={<AddApplication />} /> */}
-              {/* <Route path="/admin/plan-type" element={<PlanType />} /> */}
-              {/* <Route path="/admin/trial-days-settings" element={<TrailDaysSettingsPage />} /> */}
-              {/* <Route path="/admin/discounts" element={<DiscountManager />} /> */}
-              {/* <Route path="/admin/currency-config" element={<CurrencyConfigManager />} /> */}
+    
               <Route
-                path="/admin"
                 element={
                   <AdminRoute>
-                    <AdminLookUp />
+                    <AdminLayout />
                   </AdminRoute>
                 }
-              />
-
-              <Route
-                path="/admin/add-application"
-                element={
-                  <AdminRoute>
-                    <AddApplication />
-                  </AdminRoute>
-                }
-              />
-
-              <Route
-                path="/admin/plan-type"
-                element={
-                  <AdminRoute>
-                    <PlanType />
-                  </AdminRoute>
-                }
-              />
-
-              <Route
-                path="/admin/trial-days-settings"
-                element={
-                  <AdminRoute>
-                    <TrailDaysSettingsPage />
-                  </AdminRoute>
-                }
-              />
-
-              <Route
-                path="/admin/discounts"
-                element={
-                  <AdminRoute>
-                    <DiscountManager />
-                  </AdminRoute>
-                }
-              />
-
-              <Route
-                path="/admin/currency-config"
-                element={
-                  <AdminRoute>
-                    <CurrencyConfigManager />
-                  </AdminRoute>
-                }
-              />
+              >
+                <Route path="/admin" element={<AdminLookUp />} />
+                <Route path="/admin/add-application" element={<AddApplication />} />
+                <Route path="/admin/plan-type" element={<PlanType />} />
+                <Route path="/admin/trial-days-settings" element={<TrailDaysSettingsPage />} />
+                <Route path="/admin/discounts" element={<DiscountManager />} />
+                <Route path="/admin/currency-config" element={<CurrencyConfigManager />} />
+                <Route path="/admin/management" element={<AdminManagement />} />
+              </Route>
               <Route path="/subscription-dashboard" element={<SubscriptionDashboard />} />
               <Route path="/subscription-dashboard/change-plan" element={<ChangePlan />} />
               <Route path="/subscription-dashboard/add-product" element={<AddProduct />} />
@@ -117,7 +80,7 @@ function App() {
               <Route path="/faq" element={<Faq />} />
             </Routes>
           </main>
-          <Footer />
+          {!isAdminArea && <Footer />}
         </div>
         <ToastContainer position="top-right" autoClose={3000} />
       </ErrorBoundary>
